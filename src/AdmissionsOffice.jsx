@@ -118,88 +118,145 @@ export default function AdmissionsOffice() {
   }
 
   return (
-    <section className="section">
-      <div className="container">
-        <div style={{ maxWidth: "480px", margin: "60px auto" }}>
-          <p className="eyebrow">ST. STEPHEN'S SECONDARY SCHOOL</p>
-          <h1>Admissions Office</h1>
+    <section className="sss-login-page">
+      <div className="sss-login-layout">
+        {/* LEFT: SCHOOL BRANDING */}
 
-          {recoveryMode ? (
-            <form className="contact-form" onSubmit={handleNewPassword}>
-              <h2>Create a new password</h2>
-              <input
-                type="password"
-                placeholder="New password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                minLength={8}
-                required
-              />
-              <button className="button button-dark" disabled={loading}>
-                {loading ? "Updating..." : "Update Password"}
-              </button>
-            </form>
-          ) : signedIn ? (
-            <AdmissionsDashboard />
-          ) : (
-            <>
-              <form className="contact-form" onSubmit={handleLogin}>
-                <h2>Office Sign In</h2>
+        {/* LEFT: SCHOOL BRANDING */}
+        <aside className="sss-login-brand">
+          <div className="sss-login-brand-center">
+            <img
+              src={`${import.meta.env.BASE_URL}images/stbadge.webp`}
+              alt="St Stephen's Secondary School badge"
+              className="sss-login-badge"
+            />
+          </div>
+          <div className="sss-login-brand-heading">
+            <h1>
+              St Stephen's
+              <span>Secondary School</span>
+            </h1>
 
-                <input
-                  type="email"
-                  placeholder="Office email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
+            <div className="sss-login-divider"></div>
+
+            <p className="sss-login-motto">LABOUR FOR A BETTER FUTURE</p>
+          </div>
+
+          <div className="sss-login-bottom">
+            <div className="sss-login-assistance">
+              <p className="sss-login-contact-title">FOR ASSISTANCE</p>
+
+              <p>Call Mindtech Advertising Ltd:</p>
+
+              <a href="tel:+256793697197">+256 793 697 197</a>
+
+              <p>Email:</p>
+
+              <a href="mailto:mindtechadvertisingltd@gmail.com">
+                mindtechadvertisingltd@gmail.com
+              </a>
+
+              <a href="mailto:scideneffect@gmail.com">scideneffect@gmail.com</a>
+            </div>
+
+            <div className="sss-login-footer">
+              <p className="sss-login-location">MUKONO-DANDIRA, UGANDA</p>
+
+              <p>Powered by The Sciden Effect</p>
+
+              <p>
+                Copyright © 2026 The Sciden Effect Systems, Inc. All rights
+                reserved.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        {/* RIGHT: ADMINISTRATOR LOGIN */}
+        <main className="sss-login-main">
+          <div className="sss-login-card">
+            <p className="sss-login-form-eyebrow">SCHOOL MANAGEMENT PORTAL</p>
+
+            <h2 className="sss-login-heading">Administrator Login</h2>
+
+            <p className="sss-login-description">
+              Sign in to access the school's admissions and administration
+              dashboard.
+            </p>
+
+            {recoveryMode ? (
+              <form className="contact-form" onSubmit={handleNewPassword}>
+                <h2>Create a new password</h2>
 
                 <input
                   type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="New password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  minLength={8}
                   required
                 />
 
-                <button
-                  className="button button-dark"
-                  type="submit"
-                  disabled={loading}
-                >
-                  {loading ? "Signing in..." : "Sign In"}
+                <button className="button button-dark" disabled={loading}>
+                  {loading ? "Updating..." : "Update Password"}
                 </button>
               </form>
+            ) : signedIn ? (
+              <AdmissionsDashboard />
+            ) : (
+              <>
+                <form className="contact-form" onSubmit={handleLogin}>
+                  <h2>Office Sign In</h2>
 
-              <button
-                type="button"
-                onClick={handlePasswordReset}
-                disabled={loading || !email.trim()}
-                style={{
-                  marginTop: "18px",
-                  background: "none",
-                  border: "none",
-                  textDecoration: "underline",
-                  cursor: "pointer",
-                }}
-              >
-                Forgot password?
-              </button>
-            </>
-          )}
+                  <input
+                    type="email"
+                    placeholder="Office email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
 
-          {message && (
-            <p className="success-message" role="status">
-              {message}
-            </p>
-          )}
+                  <input
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
 
-          {error && (
-            <p className="error-message" role="alert">
-              {error}
-            </p>
-          )}
-        </div>
+                  <button
+                    className="button button-dark"
+                    type="submit"
+                    disabled={loading}
+                  >
+                    {loading ? "Signing in..." : "Sign In"}
+                  </button>
+                </form>
+
+                <button
+                  type="button"
+                  onClick={handlePasswordReset}
+                  disabled={loading || !email.trim()}
+                  className="sss-login-forgot"
+                >
+                  Forgot password?
+                </button>
+              </>
+            )}
+
+            {message && (
+              <p className="success-message" role="status">
+                {message}
+              </p>
+            )}
+
+            {error && (
+              <p className="error-message" role="alert">
+                {error}
+              </p>
+            )}
+          </div>
+        </main>
       </div>
     </section>
   );

@@ -1,0 +1,503 @@
+/* =========================================
+   ADMINISTRATOR LOGIN PAGE
+========================================= */
+
+.sss-login-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f7f8fa;
+}
+
+.sss-login-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* LEFT BRANDING PANEL */
+
+.sss-login-brand {
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+.sss-login-brand::before,
+.sss-login-brand::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sss-login-brand::before {
+  width: 430px;
+  height: 430px;
+  right: -220px;
+  top: -180px;
+}
+
+.sss-login-brand::after {
+  width: 330px;
+  height: 330px;
+  left: -190px;
+  bottom: -170px;
+}
+
+/* CENTRED BADGE */
+
+.sss-login-brand-center {
+  position: absolute;
+  z-index: 1;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.sss-login-brand-center .sss-login-badge {
+  display: block;
+  width: 250px;
+  height: 250px;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* SCHOOL NAME AND MOTTO */
+
+.sss-login-brand-heading {
+  position: absolute;
+  z-index: 1;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+}
+
+.sss-login-brand-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(29px, 3.2vw, 43px);
+  line-height: 1.13;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.sss-login-brand-heading h1 span {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.67em;
+  letter-spacing: 1.5px;
+}
+
+.sss-login-divider {
+  width: 55px;
+  height: 3px;
+  margin: 20px auto;
+  background: #e64b4b;
+}
+
+.sss-login-motto {
+  margin: 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* ASSISTANCE AND FOOTER */
+
+.sss-login-bottom {
+  position: absolute;
+  z-index: 2;
+  left: 50px;
+  right: 45px;
+  bottom: 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.sss-login-assistance {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 25px;
+}
+
+.sss-login-assistance .sss-login-contact-title {
+  flex-basis: 100%;
+}
+
+.sss-login-assistance p:not(.sss-login-contact-title) {
+  margin: 0;
+}
+
+.sss-login-contact-title {
+  margin: 0 0 5px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.sss-login-assistance p:not(.sss-login-contact-title) {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sss-login-assistance a {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.sss-login-assistance a:hover {
+  color: #e64b4b;
+}
+
+.sss-login-bottom .sss-login-footer {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.sss-login-bottom .sss-login-footer .sss-login-location {
+  position: static;
+  margin: 0 0 5px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.sss-login-bottom .sss-login-footer p:not(.sss-login-location) {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.sss-login-bottom .sss-login-footer p:nth-child(2) {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.sss-login-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 45px;
+  background: #f7f8fa;
+}
+
+.sss-login-card {
+  width: 100%;
+  max-width: 430px;
+}
+
+.sss-login-form-eyebrow {
+  margin: 0 0 13px;
+  color: #d94343;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.sss-login-heading {
+  margin: 0;
+  color: #14213a;
+  font-size: clamp(29px, 3vw, 37px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.sss-login-description {
+  max-width: 360px;
+  margin: 13px 0 38px;
+  color: #778093;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* LOGIN FORM */
+
+.sss-login-card .contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e9ebf0;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(20, 33, 58, 0.045);
+}
+
+.sss-login-card .contact-form h2 {
+  margin: 0 0 5px;
+  color: #17243c;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.sss-login-card .contact-form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 15px;
+  border: 1px solid #e1e5ec;
+  border-radius: 6px;
+  background: #fbfcfe;
+  color: #17243c;
+  font-size: 13px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sss-login-card .contact-form input:focus {
+  border-color: #263c60;
+  box-shadow: 0 0 0 3px rgba(38, 60, 96, 0.08);
+}
+
+.sss-login-card .contact-form input::placeholder {
+  color: #9ba3b1;
+}
+
+.sss-login-card .contact-form .button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 5px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.sss-login-forgot {
+  display: block;
+  margin: 20px 0 0 auto;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #263c60;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sss-login-forgot:hover {
+  color: #d94343;
+}
+
+.sss-login-card .success-message,
+.sss-login-card .error-message {
+  margin-top: 18px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+/* =========================================
+   MOBILE ADMINISTRATOR LOGIN
+========================================= */
+
+@media (max-width: 850px) {
+  .sss-login-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #fff;
+  }
+
+  /* WHITE BRANDING AREA */
+
+  .sss-login-brand {
+    min-height: 390px;
+    height: 390px;
+    padding: 0;
+    background: #fff;
+    color: #111;
+    overflow: hidden;
+  }
+
+  .sss-login-brand::before,
+  .sss-login-brand::after {
+    display: none;
+  }
+
+  /* SCHOOL BADGE */
+
+  .sss-login-brand-center {
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .sss-login-brand-center .sss-login-badge {
+    width: 115px;
+    height: 115px;
+  }
+
+  /* SCHOOL NAME AND MOTTO */
+
+  .sss-login-brand-heading {
+    top: 185px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    text-align: center;
+  }
+
+  .sss-login-brand-heading h1 {
+    color: #111;
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .sss-login-brand-heading h1 span {
+    color: #333;
+    font-size: 0.7em;
+  }
+
+  .sss-login-divider {
+    margin: 15px auto;
+  }
+
+  .sss-login-motto {
+    color: #333;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  /* HIDE DESKTOP SUPPORT FOOTER */
+
+  .sss-login-bottom {
+    display: none;
+  }
+
+  /* LOGIN AREA */
+
+  .sss-login-main {
+    min-height: auto;
+    flex: 1;
+    align-items: flex-start;
+    padding: 15px 25px 55px;
+    background: #fff;
+  }
+
+  .sss-login-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .sss-login-form-eyebrow,
+  .sss-login-heading,
+  .sss-login-description {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sss-login-description {
+    margin-bottom: 25px;
+  }
+
+  .sss-login-card .contact-form {
+    padding: 0;
+    gap: 20px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sss-login-card .contact-form input {
+    min-height: 58px;
+    font-size: 15px;
+  }
+
+  .sss-login-card .contact-form .button {
+    min-height: 58px;
+  }
+
+  .sss-login-forgot {
+    margin: 18px auto 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .sss-login-brand {
+    min-height: 255px;
+    height: 255px;
+  }
+
+  .sss-login-brand-center {
+    top: 15px;
+  }
+
+  .sss-login-brand-center .sss-login-badge {
+    width: 85px;
+    height: 85px;
+  }
+
+  .sss-login-brand-heading {
+    top: 115px;
+  }
+
+  .sss-login-brand-heading h1 {
+    font-size: 23px;
+  }
+
+  .sss-login-divider {
+    margin: 10px auto;
+  }
+
+  .sss-login-motto {
+    font-size: 9px;
+  }
+
+  .sss-login-main {
+    padding: 0 22px 30px;
+  }
+
+  .sss-login-description {
+    margin-top: 8px;
+    margin-bottom: 18px;
+  }
+
+  .sss-login-card .contact-form {
+    gap: 14px;
+  }
+
+  .sss-login-card .contact-form input,
+  .sss-login-card .contact-form .button {
+    min-height: 50px;
+  }
+
+  .sss-login-forgot {
+    margin-top: 12px;
+  }
+}

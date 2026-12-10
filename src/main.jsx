@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import "./styles.css";
 import "./Admissions.css";
+import "./Login.css";
 import "./marquee.css";
 import "./schoolfees.css";
 import "./scroll-animation.css";
