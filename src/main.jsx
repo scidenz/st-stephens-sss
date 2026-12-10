@@ -1,5 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { supabase, publicSupabase } from "./supabase";
+import AdmissionsOffice from "./AdmissionsOffice";
 import {
   ArrowUpRight,
   Menu,
@@ -20,6 +22,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import "./styles.css";
+import "./Admissions.css";
 import "./marquee.css";
 import "./schoolfees.css";
 import "./scroll-animation.css";
@@ -1384,10 +1387,49 @@ function Admissions() {
 
 function AdmissionsEnquiryForm() {
   const [submitted, setSubmitted] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    setSubmitted(true);
+
+    setLoading(true);
+    setError("");
+    setSubmitted(false);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const application = {
+      guardian_name: formData.get("guardianName").trim(),
+      phone: formData.get("phone").trim(),
+      email: formData.get("email").trim() || null,
+      student_name: formData.get("studentName").trim(),
+      student_category: formData.get("studentCategory"),
+      class_applying: formData.get("classApplying"),
+      previous_school: formData.get("previousSchool").trim(),
+      additional_information: formData.get("message").trim(),
+    };
+
+    try {
+      const { error: submissionError } = await publicSupabase
+        .from("admission_applications")
+        .insert([application]);
+
+      if (submissionError) {
+        throw submissionError;
+      }
+
+      setSubmitted(true);
+      form.reset();
+    } catch (err) {
+      console.error("Admissions submission failed:", err);
+      setError(
+        err.message || "We could not submit your enquiry. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -1474,14 +1516,25 @@ function AdmissionsEnquiryForm() {
         />
       </label>
 
-      <button className="button button-dark form-full" type="submit">
-        Submit Admission Enquiry <ArrowUpRight size={17} />
+      <button
+        className="button button-dark form-full"
+        type="submit"
+        disabled={loading}
+      >
+        {loading ? "Submitting..." : "Submit Admission Enquiry"}
+        {!loading && <ArrowUpRight size={17} />}
       </button>
 
       {submitted && (
         <p className="success-message form-full">
-          Your enquiry form has been completed successfully. This is currently a
-          demonstration and has not been sent to the school.
+          Your admission enquiry has been submitted successfully. The school
+          will review your application and respond soon.
+        </p>
+      )}
+
+      {error && (
+        <p className="error-message form-full" role="alert">
+          {error}
         </p>
       )}
     </form>
@@ -1490,48 +1543,101 @@ function AdmissionsEnquiryForm() {
 
 function ContactForm() {
   const [sent, setSent] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    setLoading(true);
+    setError("");
+    setSent(false);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const message = {
+      full_name: formData.get("fullName").trim(),
+      email: formData.get("email").trim(),
+      topic: formData.get("topic"),
+      message: formData.get("message").trim(),
+    };
+
+    try {
+      const { error: submissionError } = await publicSupabase
+        .from("contact_messages")
+        .insert([message]);
+
+      if (submissionError) {
+        throw submissionError;
+      }
+
+      setSent(true);
+      form.reset();
+    } catch (err) {
+      console.error("Contact form submission failed:", err);
+      setError(
+        err.message || "We could not send your message. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
-    <form
-      className="contact-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+    <form className="contact-form" onSubmit={handleSubmit}>
       <label>
         Full name
-        <input required placeholder="Your name" />
+        <input name="fullName" required placeholder="Your name" />
       </label>
+
       <label>
         Email address
-        <input required type="email" placeholder="you@example.com" />
+        <input
+          name="email"
+          required
+          type="email"
+          placeholder="you@example.com"
+        />
       </label>
+
       <label>
         What can we help with?
-        <select defaultValue="Admissions">
+        <select name="topic" defaultValue="Admissions">
           <option>Admissions</option>
           <option>Academics</option>
           <option>School life</option>
           <option>General enquiry</option>
         </select>
       </label>
+
       <label>
         Message
-        <textarea required rows="4" placeholder="Write your message..." />
+        <textarea
+          name="message"
+          required
+          rows="4"
+          placeholder="Write your message..."
+        />
       </label>
-      <button className="button button-dark" type="submit">
-        Send enquiry <ArrowUpRight size={17} />
+
+      <button className="button button-dark" type="submit" disabled={loading}>
+        {loading ? "Sending..." : "Send enquiry"}
+        {!loading && <ArrowUpRight size={17} />}
       </button>
+
       {sent && (
         <p className="success-message">
-          Thank you. This demo has captured your message on this page, but does
-          not send an email yet. Please contact the school directly until email
-          delivery is configured.
+          Thank you. Your message has been received by St Stephen's Secondary
+          School. Our office will get back to you.
         </p>
       )}
+
+      {error && <p className="error-message">{error}</p>}
     </form>
   );
 }
+
 function Contact() {
   return (
     <>
@@ -1596,6 +1702,7 @@ function Contact() {
 }
 function App() {
   const p = location.pathname;
+  const isAdminPage = p.endsWith("/admin.html") || p.includes("/office");
   React.useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
 
@@ -1618,7 +1725,9 @@ function App() {
 
     return () => observer.disconnect();
   }, []);
-  const page = p.includes("about") ? (
+  const page = isAdminPage ? (
+    <AdmissionsOffice />
+  ) : p.includes("about") ? (
     <About />
   ) : p.includes("academics") ? (
     <Academics />
@@ -1631,6 +1740,16 @@ function App() {
   ) : (
     <Home />
   );
+  if (isAdminPage) {
+    return (
+      <div className="site-shell office-shell">
+        <main>
+          <AdmissionsOffice />
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="site-shell">
       <Header />
