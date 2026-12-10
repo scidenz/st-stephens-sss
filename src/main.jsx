@@ -1707,6 +1707,19 @@ function App() {
   const p = location.pathname;
   const isAdminPage = p.endsWith("/admin.html") || p.includes("/office");
   React.useEffect(() => {
+    let favicon = document.querySelector('link[rel="icon"]');
+
+    if (!favicon) {
+      favicon = document.createElement("link");
+      favicon.rel = "icon";
+      document.head.appendChild(favicon);
+    }
+
+    favicon.href = `${import.meta.env.BASE_URL}images/${
+      isAdminPage ? "stbadge.webp" : "badge.webp"
+    }`;
+  }, [isAdminPage]);
+  React.useEffect(() => {
     const elements = document.querySelectorAll("[data-reveal]");
 
     const observer = new IntersectionObserver(
