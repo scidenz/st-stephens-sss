@@ -1,7 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { supabase, publicSupabase } from "./supabase";
-import AdmissionsOffice from "./AdmissionsOffice";
+const AdmissionsOffice = React.lazy(() => import("./AdmissionsOffice"));
 import {
   ArrowUpRight,
   Menu,
@@ -1412,6 +1411,8 @@ function AdmissionsEnquiryForm() {
     };
 
     try {
+      const { publicSupabase } = await import("./supabase");
+
       const { error: submissionError } = await publicSupabase
         .from("admission_applications")
         .insert([application]);
@@ -1564,6 +1565,8 @@ function ContactForm() {
     };
 
     try {
+      const { publicSupabase } = await import("./supabase");
+
       const { error: submissionError } = await publicSupabase
         .from("contact_messages")
         .insert([message]);
@@ -1744,7 +1747,9 @@ function App() {
     return (
       <div className="site-shell office-shell">
         <main>
-          <AdmissionsOffice />
+          <React.Suspense fallback={null}>
+            <AdmissionsOffice />
+          </React.Suspense>
         </main>
       </div>
     );
